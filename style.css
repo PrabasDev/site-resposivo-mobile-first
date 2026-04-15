@@ -1,0 +1,120 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body { background-color: #f4f4f4; }
+
+/* HEADER & NAVBAR */
+.logo-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #232f3e;
+    color: white;
+    gap: 10px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #232f3e;
+    color: white;
+    padding: 1rem;
+}
+
+.nav-links {
+    display: none; /* Escondido no mobile */
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* GRID DE PRODUTOS (MOBILE: 1 COLUNA) */
+.container { padding: 1rem; }
+
+.products-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Uma coluna apenas */
+    gap: 1.5rem;
+}
+
+.product-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product-card img { max-width: 100%; border-radius: 5px; }
+
+.price {
+    color: #b12704;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.btn-buy {
+    background: #ffd814;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* --- RESPONSIVIDADE (TABLET/DESKTOP) --- */
+
+@media (min-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas no Tablet */
+    }
+    
+    .menu-toggle { display: none; } /* Esconde o botão hambúrguer */
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+    }
+
+    .nav-links a { color: white; text-decoration: none; }
+}
+
+@media (min-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas no Desktop */
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit; 
+}
+
+
+.nav-links a {
+    color: white; 
+    font-weight: 500;
+    transition: color 0.3s ease;
+    display: block; 
+    padding: 10px 0; 
+}
+
+
+.nav-links a:hover, 
+.nav-links a:active {
+    color: #ffd814; 
+}
